@@ -1,0 +1,16 @@
+const readline = require('readline');
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+rl.question('Nombre del producto: ', (producto) => {
+  rl.question('Precio del producto: ', (precio) => {
+    rl.question('Cantidad comprada: ', (cantidad) => {
+      const total = parseFloat(precio) * parseInt(cantidad);
+      console.log(`El total a pagar por ${cantidad} ${producto} es: ${total}`);
+      rl.close();
+    });
+  });
+});
